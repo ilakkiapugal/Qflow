@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QFlow – Smart queues, zero waiting.</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjgiIGZpbGw9IiMyNTYzRUIiLz48cGF0aCBkPSJNOSAxMWgxME05IDE2aDE0TTkgMjFoNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIyMSIgcj0iMi42IiBmaWxsPSIjQkZEQkZFIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRwbFlqRTVNV05rWmkwNU9XSTRMVFE1TnpJdE9EYzJPUzFsTVdabVpqSXpaR0k0TWpNQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFJeWhZRVl3aEQ3SHp5YlFtQWxkQ2p3QUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvNE9USTRaREpqWVMxa05UVTBMVFJpTVRVdFlUVXlaaTAwTlRoaE56QTNNR1kyTW1Kc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vTUZzd2wyOXRXb2xOcXVmbjZOMW0vUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ21ZaXlWd1d5UEZqVm83NW5CMXEwc3l4Ny92OUpVR2x3bDNMYlFSWk9mRGVrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFQaEFGaVk1dXpFdi82UnZjMmlibXlNQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUFqNlhYNDM3TWE2ODM3aUZGdXBrb2FMS2hkZFpjSnhzM00vWWdxMTgyRGtaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FGZFpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT21WaU1Ua3hZMlJtTFRrNVlqZ3RORGszTWkwNE56WTVMV1V4Wm1abU1qTmtZamd5TXk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pFMk1EUTNOekV5TFRJMlpUTXROR0prTUMxaFpXVmtMVE5tTkRnM05HWXpaakJrTVhKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0NaaUxKWEJiSThXTldqdm1jSFdyU3pMSHYrLzBsUWFYQ1hjdHRCRms1OE42SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2cyeTUwOWNlWmVScWxVSEJERm9pa0FHK0YrdW80b2c4eWYyUzFpZXVnSTRTaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ1pFQ1ptZ0xSeGViZnlYZjhHOHFPd0xaR2JHNGpiYVVHWmh2WXBOVWdvRzUwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFIaCt1NkRDVklqeTZmcVZyMVUwUXl1NmE3V21JbGs0UkQ4ekhLTjJTU0p1dUwzMFY2bVJsMVMrc2FVK01aMXRZWTE1UHBVd1Jlekx2SzIvV3orcXhVYz08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K" type="image/svg+xml">
+<meta name="claude:search" content="QFlow is a smart digital queue management app. Join a virtual queue for a college office, library, canteen, clinic or service centre, get a digital ticket pass, and track your live position. Includes an admin desk and a lobby display board. Clean light blue design, similar to a check-in kiosk.">
+<style>/* QFlow styles: tokens first, then layout, components, display mode, print */
+:root{--bg:#F5F7FB;--card:#fff;--line:#E5EAF2;--blue:#2563EB;--blue-h:#1D4ED8;--tint:#EFF6FF;--tint-b:#BFDBFE;
+--ink:#0F172A;--slate:#475569;--muted:#64748B;--green:#059669;--green-t:#ECFDF5;--amber:#D97706;--amber-t:#FFFBEB;--red:#DC2626;--red-t:#FEF2F2;--grey-t:#F1F5F9;
+--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04);--ease:180ms ease}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+background:radial-gradient(900px 300px at 50% -80px,#E3ECFF,transparent),var(--bg);min-height:100vh}
+[hidden]{display:none!important}
+.tnum{font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.sr{position:absolute;left:-9999px}
+h2{font-size:1.05rem;margin:0 0 12px}h3{margin:0 0 6px}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem;margin-right:auto}
+.live{font-size:.85rem;color:var(--green);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#10B981;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}100%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+.seg{display:flex;background:var(--grey-t);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font:inherit;font-size:.9rem;color:var(--slate);cursor:pointer;transition:var(--ease)}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(15,23,42,.1);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;color:var(--slate)}
+.iconbtn[aria-pressed=true]{color:var(--blue);border-color:var(--tint-b);background:var(--tint)}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 0;max-width:1100px;margin:auto}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center;transition:var(--ease)}
+.pill.on{background:var(--tint);border-color:var(--tint-b);color:var(--blue);font-weight:600}
+.pill b{background:var(--grey-t);border-radius:999px;padding:0 8px;font-size:.8rem}.pill.on b{background:#fff}
+main{max-width:1100px;margin:auto;padding:16px 20px 60px}
+.grid2{display:grid;gap:16px}@media(min-width:960px){.grid2{grid-template-columns:1.1fr 1fr}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:0}
+#view-admin{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.row.end{justify-content:flex-end}
+.inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--slate);margin:12px 0 4px}.inline label{margin:0}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink)}
+.inline input{width:70px}.search input{width:220px;padding:7px 10px}.search{margin:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em;margin:6px 0}
+.btn{font:inherit;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:var(--ease)}
+.btn:hover{box-shadow:0 2px 8px rgba(15,23,42,.08);transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue-h)}
+.btn.danger{color:var(--red);background:var(--red-t);border-color:#FECACA}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+#joinform .btn{width:100%;margin-top:8px}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-serving{color:var(--green);background:var(--green-t)}.s-almost{color:var(--amber);background:var(--amber-t)}
+.s-waiting{color:var(--blue);background:var(--tint)}.s-completed,.s-skipped,.s-gone{color:var(--slate);background:var(--grey-t)}
+.code{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.03em}
+.big{font-size:3.25rem;line-height:1.1}@media(min-width:600px){.big{font-size:4rem}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--grey-t);border-radius:12px;padding:10px}.stats b{display:block;font-size:1.3rem}
+.called{margin-top:12px;font-size:.88rem;color:var(--slate);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.called span.t{background:var(--grey-t);border-radius:8px;padding:1px 8px}
+.pulse{animation:glow 1.4s ease 2}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(5,150,105,.25)}}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.empty{text-align:center;color:var(--muted);padding:10px}.empty img{max-width:150px}
+/* Ticket pass */
+.pass{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pass .main{padding:20px}.pass .stub{padding:16px 20px;border-top:2px dashed #CBD5E1;position:relative;text-align:center}
+.pass .stub:before,.pass .stub:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.pass .stub:before{left:-11px}.pass .stub:after{right:-11px}
+.banner{border-radius:10px;padding:10px 12px;margin:12px 0;font-weight:600;font-size:.92rem}
+.banner.amber{background:var(--amber-t);color:var(--amber)}.banner.green{background:var(--green-t);color:var(--green)}
+.bar{height:8px;background:var(--grey-t);border-radius:99px;overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s ease}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:.9rem}
+.barcode{width:100%;max-width:260px;height:48px}.actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+/* Admin */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{display:flex;gap:12px;align-items:center}.kpi .chip{background:var(--tint);color:var(--blue);border-radius:10px;width:38px;height:38px;display:grid;place-items:center}
+.kpi b{font-size:1.6rem;display:block;line-height:1.2}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ctrl .now{margin-right:auto}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px}td{padding:8px;border-top:1px solid var(--line)}
+.danger{border-color:#FECACA}
+/* Display / TV */
+body[data-view=display]{background:#0B1220;color:#fff}
+body[data-view=display] .top,body[data-view=display] .pills{display:none}
+.tv{min-height:calc(100vh - 80px);display:flex;flex-direction:column;gap:20px}.tv .btn{align-self:flex-end;background:transparent;color:#CBD5E1;border-color:#334155}
+.tv-now{background:#0F1B33;border:1px solid #1E3A5F;border-radius:24px;padding:32px;text-align:center}
+.tv-now .code{font-size:clamp(5rem,18vw,12rem);color:#34D399;line-height:1}
+.tv-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tv-next div{background:#111C33;border-radius:16px;padding:18px;text-align:center;font-size:2.2rem}
+/* Feedback */
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50}
+@media(max-width:600px){#toasts{left:16px;align-items:center}}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:in .2s ease;max-width:340px}
+.toast.ok{background:var(--green)}.toast.err{background:var(--red)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.35);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:60;padding:16px}
+.dialog{background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%}.dialog p{color:var(--slate)}
+@media(max-width:600px){.top{flex-wrap:wrap;padding:8px 12px}.brand{margin-right:0}.search input{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Print: only the ticket pass */
+@media print{body{background:#fff}.top,.pills,#hero,#joincard,#upnext,.col>.card,.actions,#toasts,#modal,.col:first-child{display:none!important}
+.grid2{display:block}#ticket{max-width:380px;margin:20px auto}.pass{box-shadow:none}}
+</style>
+</head>
+<body data-view="user">
+<header class="top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjgiIGZpbGw9IiMyNTYzRUIiLz48cGF0aCBkPSJNOSAxMWgxME05IDE2aDE0TTkgMjFoNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIyMSIgcj0iMi42IiBmaWxsPSIjQkZEQkZFIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvd05qWTVaR0kxWWkwNE56QTVMVFEyTVdFdE9UZzVaQzB6TW1FMVptTmxZVFpsWVRNQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFFUXUxZndrYjVsOWRnc0R3S2dSOUg0QUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvek5tTTJOR1U0T1MwNU5qaGpMVFEwWlRNdFlqa3dZaTFqWm1Ga1pUZzBOelUwTW1ac2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vUWFuS3pMb2xyTldoaHNDbWNJMFdiUUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ1lTdkhySDdFcHJxTzBZZ0dYckxhaDcwT2VTWVhoekx2aWcwWXU5RVpuRUdrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFDMU1Vbml6VE92c0Z3VFdXQ0hkdlVBQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUFqNlhYNDM3TWE2ODM3aUZGdXBrb2FMS2hkZFpjSnhzM00vWWdxMTgyRGtaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FGZFpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pBMk5qbGtZalZpTFRnM01Ea3RORFl4WVMwNU9EbGtMVE15WVRWbVkyVmhObVZoTXk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pVd1pEUTFPVFpqTFdFelkyUXRORGN5TUMxaU1qZzRMVEV6WW1Zek0ySTRNV0prWVhKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0JoSzhlc2ZzU211bzdSaUFaZXN0cUh2UTU1SmhlSE11K0tEUmk3MFJtY1FhSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dPaXl5ZnpkcWR6SkU2aEd0ZUxRZm5Zc3Q4TktLcWk3M1k4cjJuR29RREgyaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ2ExQ2c0T1p6OHgrOERIZSs1c3NzNkp4WXFHcWJFZTNwdDMyaUlZaFBMNkowWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFIUm9OenAzamR3bzBRWWlyVU91TnRFdHJlWTV1aHhnMXRuM2gxeDZTS2RpSjFSZG1SVmloK0c4SHg5emNkRHB6M2tYSkRaTW5jY0xhL2hXSlBCV2l4RT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K" alt="" width="28" height="28"><span>QFlow</span></div>
+  <span class="live"><i class="dot"></i>Open · Live</span>
+  <span id="clock" class="tnum muted">--:--</span>
+  <nav class="seg" aria-label="Switch view">
+    <button data-view="user" class="on">User</button><button data-view="admin">Admin</button><button data-view="display">Display</button>
+  </nav>
+  <button id="sound" class="iconbtn" aria-pressed="false" aria-label="Sound chime off"></button>
+</header>
+<nav id="pills" class="pills" aria-label="Services"></nav>
+
+<main>
+  <!-- A. USER VIEW -->
+  <section id="view-user" class="view grid2">
+    <div class="col">
+      <article class="card" id="hero" aria-label="Now serving"></article>
+      <section class="card"><h2>Up next</h2><div id="upnext"></div></section>
+    </div>
+    <div class="col">
+      <section class="card" id="joincard">
+        <h2>Join the queue</h2>
+        <form id="joinform" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" maxlength="60" autocomplete="off" placeholder="e.g. Priya Kamat">
+          <label for="svcsel">Service</label>
+          <select id="svcsel"></select>
+          <p id="nameerr" class="err" role="alert"></p>
+          <button class="btn primary" type="submit">Get Ticket</button>
+        </form>
+      </section>
+      <div id="ticket"></div>
+    </div>
+  </section>
+
+  <!-- B. ADMIN VIEW -->
+  <section id="view-admin" class="view" hidden>
+    <div id="kpis" class="kpis"></div>
+    <section class="card">
+      <h2>Counter control</h2>
+      <div id="control"></div>
+      <form id="avgform" class="inline" novalidate>
+        <label for="avg">Avg. service time (min)</label>
+        <input id="avg" inputmode="numeric" size="3">
+        <button class="btn" type="submit">Save</button>
+        <span id="avgerr" class="err" role="alert"></span>
+      </form>
+    </section>
+    <section class="card">
+      <div class="row"><h2>Waiting queue</h2>
+        <label class="search"><span class="sr">Search</span><input id="search" placeholder="Search ticket or name"></label></div>
+      <div id="waitlist" class="scroll"></div>
+    </section>
+    <section class="card">
+      <div class="row"><h2>Recent activity</h2><button id="csv" class="btn"></button></div>
+      <div id="log" class="scroll"></div>
+    </section>
+    <section class="card"><button id="reset" class="btn danger">Reset queues…</button></section>
+  </section>
+
+  <!-- C. DISPLAY VIEW -->
+  <section id="view-display" class="view" hidden>
+    <div class="tv"><button id="exit" class="btn">Exit display</button><div id="tv"></div></div>
+  </section>
+</main>
+
+<div id="modal" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mtitle"><h3 id="mtitle"></h3><p id="mtext"></p><div id="mbtns" class="row end"></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script>const LS={getItem:k=>{try{return localStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>localStorage.setItem(k,v),removeItem:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+'use strict';
+/* ============ 1. CONSTANTS & SERVICE METADATA ============ */
+const KEY = 'qflow_state_v1', MINE_KEY = 'qflow_mine_v1', SVC_KEY = 'qflow_service';
+const SERVICES = [
+  { id: 'O', name: 'College Office', counter: 'Counter A · Admin Block, Floor 1', avg: 5 },
+  { id: 'L', name: 'Library', counter: 'Desk 2 · Central Library', avg: 3 },
+  { id: 'C', name: 'Canteen', counter: 'Pickup Window 1 · Student Hub', avg: 4 },
+  { id: 'M', name: 'Clinic', counter: 'Room 104 · Health Centre', avg: 8 },
+  { id: 'S', name: 'Service Centre', counter: 'Help Desk B · Main Lobby', avg: 6 }
+];
+const SAMPLE = ['Aarav Naik', 'Diya Fernandes', 'Rohan Gaonkar', 'Sneha Desai', 'Kabir Shetty'];
+const meta = id => SERVICES.find(s => s.id === id);
+let state, svc, mine, soundOn = false, audioCtx = null, lastStatus = null, justCalled = false;
+
+/* ============ 2. DEFAULT STATE & STORAGE ============ */
+// One queue per service: waiting[] is the FIFO line, serving is the ticket at the counter.
+function defaultState() {
+  const q = {};
+  SERVICES.forEach(s => q[s.id] = { avg: s.avg, next: 101, waiting: [], serving: null, history: [], served: 0 });
+  return { v: 1, q };
+}
+function loadState() {
+  try {
+    const s = JSON.parse(LS.getItem(KEY));
+    const ok = s && s.v === 1 && s.q && SERVICES.every(v => {
+      const q = s.q[v.id];
+      return q && Array.isArray(q.waiting) && Array.isArray(q.history) && Number.isInteger(q.avg) && Number.isInteger(q.next);
+    });
+    if (ok) { SERVICES.forEach(v => s.q[v.id].served = s.q[v.id].served || 0); return s; }
+  } catch (e) { /* corrupted JSON: fall through to defaults */ }
+  return defaultState();
+}
+function saveState() { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Could not save (storage full or blocked).', 'err'); } }
+function saveMine() { try { mine ? LS.setItem(MINE_KEY, JSON.stringify(mine)) : LS.removeItem(MINE_KEY); } catch (e) {} }
+// Every change: reload latest state (another tab may have changed it), apply the change, save, redraw.
+function act(fn) { state = loadState(); const r = fn(); saveState(); render(); return r; }
+
+/* ============ 3. CORE FIFO QUEUE LOGIC ============ */
+function validateName(id, raw) {
+  const n = raw.trim().replace(/\s+/g, ' '), q = state.q[id];
+  if (n.length < 2) return { err: 'Name must be at least 2 characters.' };
+  if (n.length > 40) return { err: 'Name must be 40 characters or fewer.' };
+  const low = n.toLowerCase();
+  if ([...q.waiting, q.serving].some(t => t && t.name.toLowerCase() === low))
+    return { err: 'That name already has an active ticket in this queue.' };
+  return { n };
+}
+function enqueue(id, name, joined) {                       // add to the BACK of the line
+  const q = state.q[id];
+  const t = { code: id + '-' + q.next++, name, joined: joined || Date.now(), called: null, ended: null, status: 'waiting', startAhead: q.waiting.length };
+  q.waiting.push(t); return t;
+}
+function finish(q, status) {                                // move serving ticket into history
+  const t = q.serving; if (!t) return;
+  t.status = status; t.ended = Date.now();
+  if (status === 'completed') q.served++;
+  q.history.unshift(t); q.history.length = Math.min(q.history.length, 200); q.serving = null;
+}
+function callNext(id) {                                     // take from the FRONT of the line
+  const q = state.q[id];
+  if (!q.waiting.length) return false;
+  if (q.serving) finish(q, 'completed');
+  const t = q.waiting.shift(); t.status = 'serving'; t.called = Date.now(); q.serving = t; return true;
+}
+function completeCurrent(id) { const q = state.q[id]; if (!q.serving) return false; finish(q, 'completed'); return true; }
+function skipCurrent(id) { const q = state.q[id]; if (!q.serving) return false; finish(q, 'skipped'); return true; }
+function removeTicket(id, code) {
+  const q = state.q[id], i = q.waiting.findIndex(t => t.code === code); if (i < 0) return;
+  const t = q.waiting.splice(i, 1)[0]; t.status = 'skipped'; t.ended = Date.now(); q.history.unshift(t);
+}
+function resetQueue(id) { const q = state.q[id]; Object.assign(q, { next: 101, waiting: [], serving: null, history: [], served: 0 }); }
+function loadSampleQueue(id) {
+  const q = state.q[id]; if (q.waiting.length || q.serving) return;
+  SAMPLE.forEach((n, i) => enqueue(id, n, Date.now() - (SAMPLE.length - i) * 120000));
+  callNext(id);
+}
+// estMinutes = (peopleAhead + (someone serving ? 1 : 0)) * avgServiceTime
+function estimateWait(q, ahead) { return (ahead + (q.serving ? 1 : 0)) * q.avg; }
+function avgActualWait(q) {
+  const done = q.history.filter(t => t.called);
+  return done.length ? Math.round(done.reduce((s, t) => s + (t.called - t.joined), 0) / done.length / 60000) : null;
+}
+// Which ticket does THIS browser hold? (matches code + join time so a reset can't confuse it)
+function findMine() {
+  if (!mine || !state.q[mine.svc]) return null;
+  const q = state.q[mine.svc], same = t => t.code === mine.code && t.joined === mine.joined;
+  const w = q.waiting.findIndex(same);
+  if (w > -1) return { t: q.waiting[w], ahead: w, st: 'waiting', q };
+  if (q.serving && same(q.serving)) return { t: q.serving, ahead: 0, st: 'serving', q };
+  const h = q.history.find(same);
+  return { t: h, st: h ? h.status : 'gone', q };
+}
+
+/* ============ 4. FORMATTING, BARCODE & SAFE DOM HELPERS ============ */
+const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const ago = ts => { const m = Math.max(0, Math.floor((Date.now() - ts) / 60000)); return m < 1 ? 'just now' : m + ' min ago'; };
+const mins = ts => Math.max(0, Math.floor((Date.now() - ts) / 60000));
+// h() builds elements with textContent only, so user names can never inject HTML (XSS-safe).
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  kids.flat().forEach(x => { if (x != null && x !== false) e.append(x); });
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+const ICONS = { users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .6 3.3 2.5 3.5 6"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>', sound: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7"/>',
+  mute: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>', print: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  next: '<path d="M5 5l9 7-9 7zM18 5v14"/>', skip: '<path d="M5 12h14M13 6l6 6-6 6"/>' };
+function icon(n) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICONS[n]; return s; }
+// Deterministic barcode: each character becomes 8 bars (bit=1 thick, bit=0 thin).
+function barcode(code) {
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'barcode'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Barcode for ' + code);
+  let x = 0, out = '';
+  for (const ch of 'Q' + code) for (let b = 7; b >= 0; b--) {
+    const w = (ch.charCodeAt(0) >> b) & 1 ? 3 : 1;
+    if (b % 2 === 0) out += `<rect x="${x}" y="0" width="${w}" height="48" fill="#0F172A"/>`;
+    x += w + 1;
+  }
+  s.setAttribute('viewBox', `0 0 ${x} 48`); s.setAttribute('preserveAspectRatio', 'none'); s.innerHTML = out; return s;
+}
+const pill = (cls, text) => h('span', { class: 'status s-' + cls }, text);
+const $ = id => document.getElementById(id);
+
+/* ============ 5. VIEW RENDERERS ============ */
+function renderHeader() {
+  $('sound').replaceChildren(icon(soundOn ? 'sound' : 'mute'));
+  $('sound').setAttribute('aria-pressed', soundOn); $('sound').setAttribute('aria-label', soundOn ? 'Sound chime on' : 'Sound chime off');
+  tickClock();
+}
+function tickClock() {
+  const t = new Date(); $('clock').textContent = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  const tv = $('tvclock'); if (tv) tv.textContent = t.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' }) + ' · ' + t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+function renderServicePills() {
+  $('pills').replaceChildren(...SERVICES.map(s => h('button', { class: 'pill' + (s.id === svc ? ' on' : ''), onclick: () => selectService(s.id) },
+    s.name, h('b', { class: 'tnum', 'aria-label': state.q[s.id].waiting.length + ' waiting' }, state.q[s.id].waiting.length))));
+  const sel = $('svcsel'); if (!sel.options.length) sel.replaceChildren(...SERVICES.map(s => h('option', { value: s.id }, s.name)));
+  sel.value = svc;
+}
+function sampleBtn(id) { return h('button', { class: 'btn', onclick: () => { act(() => loadSampleQueue(id)); toast('Sample queue loaded.'); } }, 'Load sample queue'); }
+
+function renderUserView() {
+  const S = meta(svc), q = state.q[svc], m = findMine();
+  // Hero card
+  const recent = q.history.filter(t => t.called).slice(0, 3);
+  $('hero').replaceChildren(
+    h('div', { class: 'row' }, h('div', {}, h('div', { class: 'label' }, S.name), h('div', {}, S.counter)), pill('serving', 'Now Serving')),
+    h('div', { class: 'code big' + (justCalled ? ' pulse' : '') }, q.serving ? q.serving.code : '—'),
+    h('div', { class: 'muted' }, q.serving ? q.serving.name : 'Counter is free'),
+    h('div', { class: 'stats' },
+      h('div', {}, h('span', { class: 'label' }, 'Waiting'), h('b', { class: 'tnum' }, q.waiting.length)),
+      h('div', {}, h('span', { class: 'label' }, 'Served today'), h('b', { class: 'tnum' }, q.served)),
+      h('div', {}, h('span', { class: 'label' }, 'Est. / person'), h('b', { class: 'tnum' }, q.avg + ' min'))),
+    recent.length && h('div', { class: 'called' }, 'Last called:', recent.map(t => h('span', { class: 't tnum' }, t.code))));
+  // Up next
+  $('upnext').replaceChildren(q.waiting.length
+    ? h('ul', { class: 'list' }, q.waiting.slice(0, 5).map((t, i) => h('li', {}, h('b', { class: 'code' }, t.code), h('span', { class: 'muted tnum' }, 'Est. ~' + estimateWait(q, i) + ' min'))))
+    : h('div', { class: 'empty' }, h('img', { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTEwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjExMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNzAiIHJ4PSIxMCIgZmlsbD0iI0YxRjVGOSIgc3Ryb2tlPSIjQ0JENUUxIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0OCIgcj0iOCIgZmlsbD0iI0VGRjZGRiIgc3Ryb2tlPSIjOTNDNUZEIi8+PHBhdGggZD0iTTQ4IDcyYzItOCAyMi04IDI0IDAiIHN0cm9rZT0iIzkzQzVGRCIvPjxwYXRoIGQ9Ik04NiA0NGgzME04NiA1NmgyMk04NiA2OGgyOCIgc3Ryb2tlPSIjQ0JENUUxIi8+PHBhdGggZD0iTTIwIDk4aDEyMCIgc3Ryb2tlPSIjRTJFOEYwIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvME56WTNZbVF6WlMwelpXRm1MVFEwTW1FdE9EazJaQzA0T1RNMlpHVTNORE0wTnpZQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFNaVBSaHVwaEhXdUhpWFFJbGg0WWhrQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRwa01ETTNZMkl3TlMwNFl6UTVMVFJoTWpNdE9ETmxZeTFsTVdKaVpqWXdOV0poTnpWc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vanBjWWhJV1QwY0xmQ3ZVMUxnT3NaQUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ2FlRUltUWRoV25IYll5QSswWWpPcnJKTEYvVytRemErUkZObHhnY3pFSVNrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFIZU43SXk1UWVUQ29seTBsbFBUaTJvQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSVB6T01BQkk3OTF5K1ljN0FXaEp3enR3d09UQ2pUUUxxdnppU2RoditUUlRaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FIL1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pRM05qZGlaRE5sTFRObFlXWXRORFF5WVMwNE9UWmtMVGc1TXpaa1pUYzBNelEzTmk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pBelpqTTVaRGRsTFRWbE1qTXRORFkwTXkwNE1tRXpMVEJrWldObU9EZzJaV1F3T0hKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0JwNFFpWkIyRmFjZHRqSUQ3UmlNNnVza3NYOWI1RE5yNUVVMlhHQnpNUWhLSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2crZzlWcDVFRHNVRC9Zazl5a3doSGZWN1ROWXE2Q2NSTzBrU2Nub1JNRlNXaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZzRNQmQyOWJZOWVEQkVzWGk0RmJ2MDZSZEJ5VVlDTkx0dDRkaG45eTNvakIwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFPOTFrMFdOK1lZQVBGbno0RmgrZmErT1pvbjlqMHpLSWtaNVkrR2M0MHFmajZaKzVCVHhuS3NkMm02dGovZ0JPcWdGeEFNUUFGd3JiRkxhV2FwbE5Lbz08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K', alt: '' }), h('p', {}, 'No one is waiting.'), !q.serving && sampleBtn(svc)));
+  // Join form vs. ticket pass
+  const active = m && (m.st === 'waiting' || m.st === 'serving');
+  $('joincard').hidden = !!active;
+  $('ticket').replaceChildren(...(active ? [ticketPass(m)] : []));
+}
+function ticketPass(m) {
+  const { t, q, ahead, st } = m, S = meta(mine.svc), serving = st === 'serving', almost = !serving && ahead === 1;
+  const est = estimateWait(q, ahead), pct = serving ? 100 : Math.round(100 * (t.startAhead - ahead + 1) / (t.startAhead + 1));
+  return h('article', { class: 'pass' + (justCalled ? ' pulse' : ''), id: 'pass' },
+    h('div', { class: 'main' },
+      h('div', { class: 'row' }, h('span', { class: 'label' }, S.name), pill(serving ? 'serving' : almost ? 'almost' : 'waiting', serving ? 'Now Serving' : almost ? 'Almost Your Turn' : 'Waiting')),
+      h('div', { class: 'code big' }, t.code), h('div', {}, t.name), h('div', { class: 'muted' }, S.counter),
+      serving ? h('div', { class: 'banner green' }, `It's your turn! Proceed to ${S.counter.split(' · ')[0]}`)
+        : almost ? h('div', { class: 'banner amber' }, `Almost your turn — please head toward ${S.counter.split(' · ')[0]}`) : null,
+      h('div', { class: 'bar', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 }, h('i', { style: `width:${pct}%` })),
+      h('div', { class: 'meta tnum' },
+        h('div', {}, h('div', { class: 'label' }, 'Joined'), 'Joined ' + ago(t.joined)),
+        h('div', {}, h('div', { class: 'label' }, 'People ahead'), ahead),
+        h('div', {}, h('div', { class: 'label' }, 'Est. wait'), serving ? '—' : `~${est} min est.`),
+        h('div', {}, h('div', { class: 'label' }, 'Est. call'), serving ? 'Now' : 'Est. call ~ ' + fmtTime(Date.now() + est * 60000)))),
+    h('div', { class: 'stub' }, barcode(t.code),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn', onclick: () => window.print() }, icon('print'), 'Print Ticket'),
+        h('button', { class: 'btn danger', onclick: confirmLeave }, 'Leave Queue'))));
+}
+
+function renderAdminView() {
+  const q = state.q[svc], S = meta(svc), wait = avgActualWait(q);
+  const kpi = (ic, lab, val) => h('div', { class: 'card kpi' }, h('span', { class: 'chip' }, icon(ic)), h('div', {}, h('span', { class: 'label' }, lab), h('b', { class: 'tnum' }, val)));
+  $('kpis').replaceChildren(kpi('bell', 'Now serving', q.serving ? q.serving.code : '—'), kpi('users', 'Waiting', q.waiting.length),
+    kpi('check', 'Served today', q.served), kpi('clock', 'Avg. actual wait', wait == null ? '—' : wait + ' min'));
+  $('control').replaceChildren(h('div', { class: 'ctrl' },
+    h('div', { class: 'now' }, h('div', { class: 'label' }, S.name + ' · ' + S.counter), h('b', { class: 'code', style: 'font-size:1.6rem' }, q.serving ? q.serving.code + ' · ' + q.serving.name : 'No active ticket')),
+    h('button', { class: 'btn primary', onclick: doCallNext }, icon('next'), 'Call Next'),
+    h('button', { class: 'btn', disabled: !q.serving, onclick: () => { act(() => completeCurrent(svc)); toast('Ticket completed.'); } }, icon('check'), 'Complete Current'),
+    h('button', { class: 'btn', disabled: !q.serving, onclick: () => { act(() => skipCurrent(svc)); toast('Ticket skipped.'); } }, icon('skip'), 'Skip / No-Show')));
+  if (document.activeElement !== $('avg')) $('avg').value = q.avg;
+  // Waiting table with live search
+  const term = $('search').value.trim().toLowerCase();
+  const rows = q.waiting.map((t, i) => ({ t, i })).filter(r => !term || r.t.code.toLowerCase().includes(term) || r.t.name.toLowerCase().includes(term));
+  $('waitlist').replaceChildren(rows.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Pos', 'Ticket', 'Name', 'Waiting', 'Joined', ''].map(x => h('th', {}, x)))),
+    h('tbody', {}, rows.map(({ t, i }) => h('tr', { class: 'tnum' }, h('td', {}, '#' + (i + 1)), h('td', {}, pill('waiting', t.code)), h('td', {}, t.name),
+      h('td', {}, 'Waiting ' + mins(t.joined) + 'm'), h('td', {}, fmtTime(t.joined)),
+      h('td', {}, h('button', { class: 'btn', 'aria-label': 'Remove ' + t.code, onclick: () => confirmBox('Remove ticket?', `Remove ${t.code} (${t.name}) from the queue?`, [{ label: 'Remove', cls: 'danger', fn: () => { act(() => removeTicket(svc, t.code)); toast('Ticket removed.'); } }]) }, icon('trash')))))))
+    : h('div', { class: 'empty' }, h('img', { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTEwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjExMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNzAiIHJ4PSIxMCIgZmlsbD0iI0YxRjVGOSIgc3Ryb2tlPSIjQ0JENUUxIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0OCIgcj0iOCIgZmlsbD0iI0VGRjZGRiIgc3Ryb2tlPSIjOTNDNUZEIi8+PHBhdGggZD0iTTQ4IDcyYzItOCAyMi04IDI0IDAiIHN0cm9rZT0iIzkzQzVGRCIvPjxwYXRoIGQ9Ik04NiA0NGgzME04NiA1NmgyMk04NiA2OGgyOCIgc3Ryb2tlPSIjQ0JENUUxIi8+PHBhdGggZD0iTTIwIDk4aDEyMCIgc3Ryb2tlPSIjRTJFOEYwIi8+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvME56WTNZbVF6WlMwelpXRm1MVFEwTW1FdE9EazJaQzA0T1RNMlpHVTNORE0wTnpZQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFNaVBSaHVwaEhXdUhpWFFJbGg0WWhrQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRwa01ETTNZMkl3TlMwNFl6UTVMVFJoTWpNdE9ETmxZeTFsTVdKaVpqWXdOV0poTnpWc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vanBjWWhJV1QwY0xmQ3ZVMUxnT3NaQUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ2FlRUltUWRoV25IYll5QSswWWpPcnJKTEYvVytRemErUkZObHhnY3pFSVNrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFIZU43SXk1UWVUQ29seTBsbFBUaTJvQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSVB6T01BQkk3OTF5K1ljN0FXaEp3enR3d09UQ2pUUUxxdnppU2RoditUUlRaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FIL1pteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pRM05qZGlaRE5sTFRObFlXWXRORFF5WVMwNE9UWmtMVGc1TXpaa1pUYzBNelEzTmk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pBelpqTTVaRGRsTFRWbE1qTXRORFkwTXkwNE1tRXpMVEJrWldObU9EZzJaV1F3T0hKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0JwNFFpWkIyRmFjZHRqSUQ3UmlNNnVza3NYOWI1RE5yNUVVMlhHQnpNUWhLSmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2crZzlWcDVFRHNVRC9Zazl5a3doSGZWN1ROWXE2Q2NSTzBrU2Nub1JNRlNXaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZzRNQmQyOWJZOWVEQkVzWGk0RmJ2MDZSZEJ5VVlDTkx0dDRkaG45eTNvakIwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFPOTFrMFdOK1lZQVBGbno0RmgrZmErT1pvbjlqMHpLSWtaNVkrR2M0MHFmajZaKzVCVHhuS3NkMm02dGovZ0JPcWdGeEFNUUFGd3JiRkxhV2FwbE5Lbz08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K', alt: '' }), h('p', {}, term ? 'No matches.' : 'Queue is empty.'), !term && !q.serving && sampleBtn(svc)));
+  // History log
+  $('log').replaceChildren(q.history.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Ticket', 'Name', 'Result', 'Called', 'Ended', 'Waited'].map(x => h('th', {}, x)))),
+    h('tbody', {}, q.history.slice(0, 20).map(t => h('tr', { class: 'tnum' }, h('td', {}, t.code), h('td', {}, t.name), h('td', {}, pill(t.status, t.status)),
+      h('td', {}, t.called ? fmtTime(t.called) : '—'), h('td', {}, fmtTime(t.ended)), h('td', {}, t.called ? Math.round((t.called - t.joined) / 60000) + ' min' : '—')))))
+    : h('p', { class: 'muted' }, 'No completed tickets yet.'));
+  $('csv').replaceChildren(icon('down'), 'Download CSV');
+}
+
+function renderDisplayView() {
+  const S = meta(svc), q = state.q[svc];
+  $('tv').replaceChildren(
+    h('div', { class: 'row' }, h('h2', { style: 'font-size:2rem' }, S.name), h('span', { id: 'tvclock', class: 'tnum', style: 'font-size:1.3rem;color:#94A3B8' })),
+    h('div', { class: 'tv-now' }, h('div', { class: 'label' }, 'Now serving'), h('div', { class: 'code' + (justCalled ? ' pulse' : '') }, q.serving ? q.serving.code : '—'),
+      h('div', { style: 'font-size:1.6rem;color:#CBD5E1' }, S.counter)),
+    h('div', { class: 'label' }, 'Up next'),
+    q.waiting.length ? h('div', { class: 'tv-next' }, q.waiting.slice(0, 5).map(t => h('div', { class: 'code' }, t.code))) : h('p', { style: 'color:#94A3B8' }, 'No one waiting.'),
+    h('p', { style: 'color:#94A3B8' }, `Est. wait for a new arrival: ~${estimateWait(q, q.waiting.length)} min`));
+  tickClock();
+}
+// Redraw only the visible view (plus header/pills).
+function render() {
+  trackMine(); renderHeader(); renderServicePills();
+  const v = document.body.dataset.view;
+  if (v === 'user') renderUserView(); else if (v === 'admin') renderAdminView(); else renderDisplayView();
+  justCalled = false;
+}
+// Notice when OUR ticket changes state (called, finished, or cleared by a reset).
+function trackMine() {
+  const m = findMine();
+  if (m && m.st === 'serving' && lastStatus === 'waiting') { justCalled = true; toast("It's your turn! Please proceed.", 'ok'); chime(); }
+  if (m && ['completed', 'skipped', 'gone'].includes(m.st)) {
+    toast(m.st === 'gone' ? 'The queue was reset, so your ticket was cleared.' : 'Your ticket is now ' + m.st + '.'); mine = null; saveMine();
+  }
+  lastStatus = mine && m ? m.st : null;
+}
+
+/* ============ 6. FEEDBACK: TOASTS, MODAL, CHIME ============ */
+function toast(msg, kind) {
+  const t = h('div', { class: 'toast ' + (kind || '') }, msg); $('toasts').append(t); setTimeout(() => t.remove(), 3500);
+}
+function confirmBox(title, text, actions) {
+  $('mtitle').textContent = title; $('mtext').textContent = text;
+  $('mbtns').replaceChildren(h('button', { class: 'btn', onclick: closeModal }, 'Cancel'),
+    ...actions.map(a => h('button', { class: 'btn ' + (a.cls || 'primary'), onclick: () => { closeModal(); a.fn(); } }, a.label)));
+  $('modal').hidden = false; $('mbtns').lastChild.focus();
+}
+function closeModal() { $('modal').hidden = true; }
+function chime() {                                          // two soft sine tones, no audio files
+  if (!soundOn || !audioCtx) return;
+  [880, 1175].forEach((f, i) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime + i * 0.18;
+    o.frequency.value = f; g.gain.setValueAtTime(0.15, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.4);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.4);
+  });
+}
+
+/* ============ 7. EVENTS, CLOCK & CROSS-TAB SYNC ============ */
+function selectService(id) { svc = id; LS.setItem(SVC_KEY, id); render(); }
+function setView(v) {
+  document.body.dataset.view = v;
+  ['user', 'admin', 'display'].forEach(n => $('view-' + n).hidden = n !== v);
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  render();
+}
+function doCallNext() {
+  const ok = act(() => callNext(svc)); if (ok) toast('Next ticket called.', 'ok'); else toast('Nobody is waiting.');
+}
+function confirmLeave() {
+  confirmBox('Leave the queue?', 'You will lose your place in line.', [{ label: 'Leave Queue', cls: 'danger', fn: () => {
+    act(() => {                                              // state was just re-synced by act()
+      const m = findMine(); if (!m) return;
+      if (m.st === 'serving') { finish(m.q, 'skipped'); toast('You had just been called; ticket closed.'); }
+      else if (m.st === 'waiting') { removeTicket(mine.svc, mine.code); toast('You left the queue.'); }
+      mine = null; saveMine(); lastStatus = null;
+    });
+  } }]);
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('exit').addEventListener('click', () => setView('user'));
+$('svcsel').addEventListener('change', e => selectService(e.target.value));
+$('search').addEventListener('input', renderAdminView);
+$('sound').addEventListener('click', () => {
+  soundOn = !soundOn;
+  if (soundOn) { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); chime(); }
+  renderHeader();
+});
+$('joinform').addEventListener('submit', e => {
+  e.preventDefault();
+  state = loadState();
+  const id = $('svcsel').value, r = validateName(id, $('name').value);
+  if (r.err) { $('nameerr').textContent = r.err; return; }
+  $('nameerr').textContent = '';
+  const t = act(() => enqueue(id, r.n));                     // act() re-validates nothing, so we checked right before
+  mine = { svc: id, code: t.code, joined: t.joined }; saveMine(); lastStatus = 'waiting'; svc = id;
+  $('name').value = ''; toast('Ticket ' + t.code + ' issued.', 'ok'); render();
+});
+$('avgform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('avg').value.trim();                           // string test rejects decimals, negatives, NaN
+  if (!/^\d+$/.test(v) || +v < 1 || +v > 60) { $('avgerr').textContent = 'Enter a whole number from 1 to 60.'; return; }
+  $('avgerr').textContent = ''; act(() => { state.q[svc].avg = +v; }); toast('Service time updated.');
+});
+$('csv').addEventListener('click', () => {
+  const q = state.q[svc], safe = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const lines = [['Service', 'Ticket', 'Name', 'Status', 'Joined', 'Called', 'Ended', 'WaitMin'].join(',')].concat(q.history.map(t =>
+    [meta(svc).name, t.code, t.name, t.status, new Date(t.joined).toISOString(), t.called ? new Date(t.called).toISOString() : '', new Date(t.ended).toISOString(), t.called ? Math.round((t.called - t.joined) / 60000) : ''].map(safe).join(',')));
+  const a = h('a', { href: URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })), download: 'qflow-' + svc + '-history.csv' });
+  document.body.append(a); a.click(); a.remove(); toast('CSV downloaded.');
+});
+$('reset').addEventListener('click', () => confirmBox('Reset queues', 'This clears waiting tickets, history and counts. It cannot be undone.', [
+  { label: 'Reset ' + meta(svc).name, cls: 'danger', fn: () => { act(() => resetQueue(svc)); toast('Queue reset.'); } },
+  { label: 'Reset all queues', cls: 'danger', fn: () => { act(() => SERVICES.forEach(s => resetQueue(s.id))); toast('All queues reset.'); } }]));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+// Cross-tab sync: the browser fires "storage" in OTHER tabs whenever localStorage changes.
+window.addEventListener('storage', e => {
+  if (e.key === KEY || e.key === null) { state = loadState(); render(); }
+  if (e.key === MINE_KEY) { try { mine = JSON.parse(e.newValue); } catch (x) { mine = null; } render(); }
+});
+setInterval(tickClock, 1000);
+setInterval(render, 30000);                                  // refreshes "Joined 3 min ago" style text only
+
+/* ---- start-up ---- */
+state = loadState();
+svc = meta(LS.getItem(SVC_KEY)) ? LS.getItem(SVC_KEY) : 'O';
+try { mine = JSON.parse(LS.getItem(MINE_KEY)); } catch (e) { mine = null; }
+{ const m = findMine(); lastStatus = m ? m.st : null; }
+setView('user');
+</script>
+</body>
+</html>
